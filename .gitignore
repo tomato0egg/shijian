@@ -1,0 +1,7 @@
+data/
+.env
+node_modules/
+*.sqlite*
+short-master.key
+*.log
+.DS_Store

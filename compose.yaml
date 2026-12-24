@@ -1,0 +1,18 @@
+services:
+  relay:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-}"
+      CAPACITY_MB: "${CAPACITY_MB:-500}"
+      DAILY_LIMIT: "${DAILY_LIMIT:-60}"
+    volumes:
+      - relay_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  relay_data:
